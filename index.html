@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My Bestie 💛</title>
+
+<style>
+body {
+    margin: 0;
+    padding: 0;
+    background: linear-gradient(to bottom, #fff0f5, #ffe4e1);
+    font-family: 'Arial', sans-serif;
+    text-align: center;
+    overflow: hidden;
+}
+
+h1 {
+    margin-top: 100px;
+    font-size: 38px;
+    color: #d63384;
+}
+
+p {
+    color: #555;
+}
+
+#letterBox {
+    display: none;
+    width: 85%;
+    max-width: 600px;
+    margin: 30px auto;
+    background: white;
+    padding: 25px;
+    border-radius: 20px;
+    box-shadow: 0px 10px 30px rgba(0,0,0,0.15);
+    font-size: 16px;
+    line-height: 1.6;
+    text-align: left;
+}
+
+.heart {
+    position: absolute;
+    font-size: 28px;
+    cursor: pointer;
+}
+
+.flower {
+    position: absolute;
+    top: -10%;
+    font-size: 20px;
+    animation: fall 7s linear infinite;
+}
+
+@keyframes fall {
+    0% {transform: translateY(-10vh);}
+    100% {transform: translateY(110vh);}
+}
+
+.popup {
+    display: none;
+    position: fixed;
+    top: 30%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: white;
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 0 0 30px rgba(0,0,0,0.2);
+    font-size: 18px;
+}
+</style>
+</head>
+
+<body>
+
+<h1>Happy Valentine Felisya 🌷</h1>
+<p>Klik 7 hati dulu buat buka suratnya 💖</p>
+
+<div id="letterBox"></div>
+
+<div class="popup" id="popup">
+    💛 Makasih udah jadi sahabat yang selalu ada.  
+    Jangan berubah yaaa 🌷✨
+</div>
+
+<audio autoplay loop>
+    <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+let score = 0;
+
+// GAME HATI
+function spawnHeart(){
+    let heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML = "💖";
+    heart.style.left = Math.random() * 90 + "vw";
+    heart.style.top = Math.random() * 90 + "vh";
+
+    heart.onclick = function(){
+        score++;
+        heart.remove();
+        if(score == 7){
+            document.getElementById("letterBox").style.display = "block";
+            typeLetter();
+        }
+    }
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+        heart.remove();
+    }, 4000);
+}
+
+setInterval(spawnHeart, 900);
+
+// BUNGA JATUH
+setInterval(function(){
+    let flower = document.createElement("div");
+    flower.classList.add("flower");
+    flower.innerHTML = "🌸";
+    flower.style.left = Math.random() * 100 + "vw";
+    document.body.appendChild(flower);
+
+    setTimeout(() => {
+        flower.remove();
+    }, 7000);
+}, 600);
+
+// SURAT
+let text = `Happy Valentine yaaa Felisya 🌷
+
+Walaupun udah lewat tanggal 14 Februari, tapi gapapa gua kasihnya sekarang soalnya baru bisa kasih sekarang.
+
+Alasan kado Valentine-nya ada dua:
+
+1. Gua ngasih Lego bunga karena biar lu ada kerjaan selama libur kalo lagi gabut. Kalo gua kasih yang udah jadi bouquet rasanya kurang seru, jadi mending lu rakit sendiri biar ada kesibukan juga hehe.
+
+2. Gua ngasih cookies Lotus karena gua sering liat lu suka banget sama Lotus. Terus yang langsung kepikiran itu cookies. Walaupun bukan buatan gua, semoga lu suka yaaa. Next kalo gua lagi niat, gua bikinin sendiri deh 🤭
+
+Sebenernya gua agak gaenak ngasihnya di QR karena rame, takut gimana-gimana. Mungkin lu bakal mikir kenapa lu doang yang dikasih. Sebenernya ada kok yang gua kasih bunga juga, tapi bukan anak QR hehe. Nanti bakal ada waktunya lu tau kenapa gua ngasih ini. Mungkin ini bisa bantu gua juga biar gua nggak takut lagi sama tanggal 14 Februari.
+
+Pokoknya semoga lu suka yaaa 💛 Gua gatau banyak hal yang lu suka, tapi semoga ini berkesan. Dan semoga lu disukain balik sama orang yang lagi lu kejar. Semangat ngejarnyaaa, semoga dia jauh lebih baik dari yang sebelumnya ✨🌷`;
+
+let i = 0;
+
+function typeLetter(){
+    if(i < text.length){
+        document.getElementById("letterBox").innerHTML += text.charAt(i);
+        i++;
+        setTimeout(typeLetter, 25);
+    } else {
+        document.getElementById("popup").style.display = "block";
+    }
+}
+</script>
+
+</body>
+</html>
